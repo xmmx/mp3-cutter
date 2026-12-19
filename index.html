@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MP3 Cutter — обрезка MP3 без потерь для macOS</title>
+  <meta name="description" content="Бесплатный нативный редактор MP3 для macOS: обрезка без потерь с точностью до сэмпла, удаление фрагмента из середины, разделение по курсору, фейды. Лицензия MIT.">
+  <link rel="icon" href="images/icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#">
+        <img src="images/icon.png" alt="" width="28" height="28">
+        <span>MP3 Cutter</span>
+      </a>
+      <nav aria-label="Разделы">
+        <a href="#features">Возможности</a>
+        <a href="#install">Скачать</a>
+        <a href="#usage">Как пользоваться</a>
+        <a href="#how">Как это устроено</a>
+      </nav>
+      <a class="button button-small" href="https://github.com/xmmx/mp3-cutter">Исходный код</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <p class="eyebrow">Бесплатно · с открытым кодом · macOS 14+</p>
+        <h1>Обрезайте MP3 без потерь,<br>точно до сэмпла</h1>
+        <p class="lead">Нативный редактор для macOS: убрать лишнее в начале и в конце, вырезать фрагмент
+          из середины, разделить запись на две части, добавить плавное начало и окончание.
+          Кадры MP3 копируются как есть — качество не меняется.</p>
+        <div class="actions">
+          <a class="button button-primary" href="https://github.com/xmmx/mp3-cutter/releases/latest">Скачать для macOS</a>
+          <a class="button" href="https://github.com/xmmx/mp3-cutter">GitHub</a>
+        </div>
+        <p class="meta">Apple Silicon и Intel · лицензия MIT · интерфейс на русском</p>
+        <img class="shot" src="images/main.png" width="1788" height="1177"
+             alt="Окно MP3 Cutter: волна записи с выделением, фейдами и панелями управления">
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="wrap">
+        <h2>Возможности</h2>
+        <div class="grid">
+          <article class="card">
+            <h3>Без потерь</h3>
+            <p>Границы результата совпадают с заданными с точностью до одного сэмпла, а не до кадра,
+              как у большинства резаков. Экспорт занимает доли секунды.</p>
+          </article>
+          <article class="card">
+            <h3>Удаление из середины</h3>
+            <p>Вырежьте фрагмент без потерь — или с перекодированием и кроссфейдом, когда нужен
+              идеально чистый стык.</p>
+          </article>
+          <article class="card">
+            <h3>Разделение по курсору</h3>
+            <p>Две части, которые в сумме побитово совпадают с исходником: без пропуска и без наложения.</p>
+          </article>
+          <article class="card">
+            <h3>Фейды с выбором кривой</h3>
+            <p>Четыре кривые, длительность до 15 секунд. Форма кривой видна прямо на волне и совпадает
+              с тем, что слышно.</p>
+          </article>
+          <article class="card">
+            <h3>Предпросмотр результата</h3>
+            <p>Воспроизводится уже обработанный звук — с обрезкой, фейдами и кроссфейдом, до экспорта.</p>
+          </article>
+          <article class="card">
+            <h3>Нативное приложение</h3>
+            <p>SwiftUI, отмена и повтор, перетаскивание файла в окно, «Открыть в…», тёмная тема,
+              клавиши, работающие в русской раскладке.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="install" class="section section-tinted">
+      <div class="wrap two-columns">
+        <div>
+          <h2>Скачивание и установка</h2>
+          <ol class="steps">
+            <li>Откройте <a href="https://github.com/xmmx/mp3-cutter/releases/latest">страницу релиза</a>
+              и скачайте <code>MP3-Cutter-&lt;версия&gt;-macOS.dmg</code>.</li>
+            <li>Откройте образ и перетащите «MP3 Cutter» в «Программы».</li>
+            <li>Запустите приложение и откройте в нём MP3 — кнопкой «Открыть», сочетанием ⌘O
+              или перетаскиванием файла в окно.</li>
+          </ol>
+          <ul class="chips">
+            <li>macOS 14 Sonoma+</li>
+            <li>Apple Silicon</li>
+            <li>Intel</li>
+            <li>MP3 · 8–48 кГц</li>
+            <li>моно и стерео</li>
+          </ul>
+        </div>
+        <aside class="note">
+          <h3>Первый запуск на другом Mac</h3>
+          <p>Приложение подписано сертификатом ad-hoc, а не Developer ID, поэтому macOS при первом
+            запуске спросит подтверждение. Это нужно один раз: кликните по приложению правой
+            кнопкой и выберите «Открыть», затем подтвердите в диалоге.</p>
+          <p>Контрольная сумма образа — в файле <code>SHA256SUMS.txt</code> рядом с ним.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="usage" class="section">
+      <div class="wrap">
+        <h2>Как пользоваться</h2>
+        <ol class="steps steps-wide">
+          <li><strong>Откройте файл.</strong> Волна строится в фоне.</li>
+          <li><strong>Выделите фрагмент</strong> — потяните маркеры, введите время или поставьте курсор
+            и нажмите <kbd>I</kbd> и <kbd>O</kbd>.</li>
+          <li><strong>Выберите режим:</strong> «Оставить выделение» или «Удалить выделение».</li>
+          <li><strong>Включите Fade In и Fade Out</strong> при необходимости и потяните круглую ручку,
+            чтобы задать длительность.</li>
+          <li><strong>Прослушайте результат</strong> и нажмите «Экспорт» или «Разделить по курсору».</li>
+        </ol>
+
+        <img class="shot" src="images/remove.png" width="1788" height="1177"
+             alt="Режим удаления: выделенный фрагмент отмечен под удаление, остальное останется">
+        <p class="caption">Тем же цветом, что и фейды, отмечено всё, что не попадёт в результат.</p>
+
+        <div class="two-columns top-space">
+          <div>
+            <h3>Мышь</h3>
+            <table>
+              <tbody>
+                <tr><td>Поставить курсор, перемотать</td><td>клик или протягивание по волне</td></tr>
+                <tr><td>Сдвинуть границу выделения</td><td>перетаскивание маркера</td></tr>
+                <tr><td>Начало / конец протягиванием</td><td>⌘ / Shift</td></tr>
+                <tr><td>Длительность фейда</td><td>круглая ручка над волной</td></tr>
+                <tr><td>Прокрутить</td><td>два пальца, колесо</td></tr>
+                <tr><td>Приблизить</td><td>⌘-колесо, щипок</td></tr>
+                <tr><td>Выделить весь файл</td><td>двойной щелчок</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div>
+            <h3>Клавиши</h3>
+            <table>
+              <tbody>
+                <tr><td>Открыть · Экспорт · Разделить · Настройки</td><td><kbd>⌘O</kbd> <kbd>⌘E</kbd> <kbd>⌘D</kbd> <kbd>⌘,</kbd></td></tr>
+                <tr><td>Воспроизвести / пауза</td><td><kbd>Space</kbd></td></tr>
+                <tr><td>Курсор на 100 мс / 10 мс</td><td><kbd>←</kbd> <kbd>→</kbd> / <kbd>Shift</kbd></td></tr>
+                <tr><td>К началу / к концу</td><td><kbd>⌘←</kbd> <kbd>⌘→</kbd></td></tr>
+                <tr><td>Начало / конец выделения</td><td><kbd>I</kbd> <kbd>O</kbd></td></tr>
+                <tr><td>Масштаб: больше · меньше · целиком</td><td><kbd>Z</kbd> <kbd>X</kbd> <kbd>F</kbd></td></tr>
+                <tr><td>Выделить весь файл</td><td><kbd>⌘A</kbd> <kbd>Esc</kbd></td></tr>
+                <tr><td>Отмена / повтор</td><td><kbd>⌘Z</kbd> <kbd>⇧⌘Z</kbd></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <h3 class="top-space">Масштаб</h3>
+        <p>При сильном увеличении видно отдельные слоги и паузы, а линейка показывает время
+          с точностью до миллисекунд — до 2000 точек на секунду.</p>
+        <img class="shot" src="images/zoom.png" width="1788" height="1177"
+             alt="Сильное увеличение: четыре секунды записи, линейка с шагом 500 мс">
+
+        <h3 class="top-space">Фейды</h3>
+        <p>Включённый фейд означает, что звук будет перекодирован кодеком LAME. По умолчанию —
+          пресет V0, около 245 кбит/с. Форма закрашенной области повторяет выбранную кривую.</p>
+        <img class="shot" src="images/curves.png" width="1900" height="505"
+             alt="Четыре кривые фейда: линейная, плавная, логарифмическая и экспоненциальная">
+        <table>
+          <thead><tr><th>Кривая</th><th>Звук</th></tr></thead>
+          <tbody>
+            <tr><td>Линейная</td><td>громкость растёт равномерно</td></tr>
+            <tr><td>Плавная</td><td>мягкий изгиб в начале и в конце</td></tr>
+            <tr><td>Логарифмическая</td><td>звук появляется почти сразу и дальше почти не меняется</td></tr>
+            <tr><td>Экспоненциальная</td><td>долго очень тихо, полный уровень набирает в самом конце</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="how" class="section section-tinted">
+      <div class="wrap">
+        <h2>Как это устроено</h2>
+        <p class="lead-small">Кадр MP3 не самодостаточен: кодер распределяет биты между кадрами, и кадр
+          обычно начинает читать свои данные в байтах, которые оставили ему предыдущие. Поэтому
+          простой разрез файла даёт треск на границе. MP3 Cutter решает это тремя приёмами.</p>
+        <div class="grid grid-three">
+          <article class="card">
+            <h3>Начало: преролл</h3>
+            <p>Перед первым слышимым кадром берётся один-два кадра раньше него. Они скрыты от слушателя
+              задержкой кодера в LAME-теге и заполняют резервуар. Граница получается точной до сэмпла,
+              хотя кадры копируются целиком.</p>
+          </article>
+          <article class="card">
+            <h3>Конец: дополнение кодера</h3>
+            <p>Последний кадр заполнен не до конца. Сколько сэмплов в нём лишних, записывается в
+              LAME-тег, и проигрыватель их отбрасывает.</p>
+          </article>
+          <article class="card">
+            <h3>Стык: кадры тишины</h3>
+            <p>Кадрам на месте стыка не хватает байтов резервуара. Их служебная информация обнуляется,
+              данные остаются следующим кадрам. Вместо треска — пауза около одного кадра (25–35 мс),
+              а с кроссфейдом её нет.</p>
+          </article>
+        </div>
+        <p class="fine">Проигрыватели с поддержкой gapless — Apple Music, QuickTime, VLC, ffmpeg —
+          воспроизводят результат точно по границам. Остальные могут добавить до 50 мс звука
+          перед началом.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>Сравнение с аналогами</h2>
+        <p class="scroll-hint">Таблицу можно прокрутить вбок</p>
+        <div class="table-scroll">
+        <table class="compare">
+          <thead>
+            <tr><th>Инструмент</th><th>Платформа</th><th>Цена</th><th>Обрезка MP3</th><th>Фейды</th></tr>
+          </thead>
+          <tbody>
+            <tr class="highlight"><td>MP3 Cutter</td><td>macOS</td><td>бесплатно, MIT</td><td>без потерь, точно до сэмпла</td><td>да</td></tr>
+            <tr><td>Audacity</td><td>все</td><td>бесплатно</td><td>перекодирует</td><td>да</td></tr>
+            <tr><td>ocenaudio</td><td>все</td><td>бесплатно</td><td>перекодирует</td><td>да</td></tr>
+            <tr><td>mp3DirectCut</td><td>Windows</td><td>бесплатно</td><td>без потерь</td><td>без потерь</td></tr>
+            <tr><td>Fission</td><td>macOS</td><td>платно</td><td>без потерь</td><td>да</td></tr>
+            <tr><td>LosslessCut</td><td>все</td><td>бесплатно</td><td>без потерь</td><td>нет</td></tr>
+            <tr><td>Онлайн-резаки</td><td>веб</td><td>бесплатно / подписка</td><td>загрузка на сервер</td><td>да</td></tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tinted">
+      <div class="wrap wrap-narrow">
+        <h2>Вопросы и ответы</h2>
+        <details>
+          <summary>Качество звука не изменится?</summary>
+          <p>Пока не включены фейды и кроссфейд, кадры MP3 копируются в результат как есть — бит в бит.
+            Перекодирование нужно только там, где звук обрабатывается.</p>
+        </details>
+        <details>
+          <summary>Что с тегами и обложкой?</summary>
+          <p>Тег ID3v2 переносится в результат без изменений, вместе с обложкой. Редактировать теги
+            приложение не умеет.</p>
+        </details>
+        <details>
+          <summary>Исходный файл в безопасности?</summary>
+          <p>Да. Приложение никогда не изменяет открытый файл: результат всегда пишется в новый файл
+            рядом с исходником или в выбранную папку.</p>
+        </details>
+        <details>
+          <summary>Почему в начале слышно немного лишнего?</summary>
+          <p>Так ведут себя проигрыватели без поддержки gapless: они не читают задержку кодера и могут
+            добавить до 50 мс. Apple Music, QuickTime, VLC и ffmpeg играют результат точно.</p>
+        </details>
+        <details>
+          <summary>Как собрать из исходников?</summary>
+          <p>Нужны macOS 14+ и Xcode 16 или новее: <code>make test</code>, <code>make app</code>,
+            <code>make dmg</code>. Исходники кодера LAME уже входят в репозиторий.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p>MP3 Cutter — бесплатное приложение с открытым кодом по <a href="https://github.com/xmmx/mp3-cutter/blob/main/LICENSE">лицензии MIT</a>.
+        Кодер MP3 — <a href="https://lame.sourceforge.io/">LAME 4.0</a>, лицензия LGPL.</p>
+      <p>Код, тесты и документация созданы при помощи модели <strong>GLM 5.4</strong> (Z.ai).</p>
+      <p><a href="https://github.com/xmmx/mp3-cutter">github.com/xmmx/mp3-cutter</a></p>
+    </div>
+  </footer>
+</body>
+</html>
