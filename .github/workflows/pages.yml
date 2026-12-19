@@ -40,16 +40,18 @@ jobs:
               commit -q -m "Page from ${GITHUB_SHA}"
           git log --oneline -1
 
-      # The token travels in a header rather than in the URL, so it cannot leak
-      # into an error message. A failure is repeated as an annotation, where it
-      # stays readable without signing in.
+      # The token is passed explicitly and travels in a header rather than in the
+      # URL, so it cannot leak into an error message. A failure is repeated as an
+      # annotation, where it stays readable without signing in.
       - name: Push
         working-directory: ${{ steps.site.outputs.dir }}
+        env:
+          TOKEN: ${{ github.token }}
         run: |
-          auth="$(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 -w0)"
+          auth="$(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
           if ! git -c "http.extraheader=AUTHORIZATION: basic $auth" push --force \
                  "https://github.com/${GITHUB_REPOSITORY}.git" gh-pages 2>"$RUNNER_TEMP/push.err"; then
             message="$(tr -d '\r' < "$RUNNER_TEMP/push.err" | tr '\n' ' ' | head -c 600)"
-            echo "::error title=gh-pages push failed::$message"
+            echo "::error title=gh-pages push failed (token length ${#TOKEN})::$message"
             exit 1
           fi
