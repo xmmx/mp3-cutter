@@ -16,23 +16,42 @@ jobs:
       - uses: actions/checkout@v7
 
       - name: Build the app for Apple Silicon and Intel
-        run: |
-          ARCHS="arm64 x86_64" Scripts/build-app.sh
-          APP_NAME="MP3 Cutter" BUILD_DIR=build VERSION="${GITHUB_REF_NAME#v}" Scripts/make-dmg.sh
+        run: ARCHS="arm64 x86_64" Scripts/build-app.sh
 
+      - name: Pack the disk image
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}" APP_NAME="MP3 Cutter" BUILD_DIR=build Scripts/make-dmg.sh \
+            || { echo "::error title=disk image not packed::$(ls dist 2>&1 | tr '\n' ' ')"; exit 1; }
+
+      # A failed check repeats the command's own words as an annotation, where
+      # they stay readable without signing in.
       - name: Check the bundle
         run: |
-          codesign --verify --deep --strict "build/MP3 Cutter.app"
-          archs="$(lipo -archs "build/MP3 Cutter.app/Contents/MacOS/MP3Cutter" | sort | tr '\n' ' ')"
+          app="build/MP3 Cutter.app"
+          bin="$app/Contents/MacOS/MP3Cutter"
+          if ! output="$(codesign --verify --deep --strict "$app" 2>&1)"; then
+            echo "::error title=signature check failed::$(echo "$output" | tr '\n' ' ' | head -c 600)"
+            exit 1
+          fi
+          # lipo prints all architectures on one line, so the words are sorted, not the lines
+          archs="$(lipo -archs "$bin" | tr ' ' '\n' | sort | tr '\n' ' ')"
           echo "architectures: $archs"
-          test "$archs" = "arm64 x86_64 "
+          if [ "$archs" != "arm64 x86_64 " ]; then
+            echo "::error title=wrong architectures::$archs"
+            exit 1
+          fi
 
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           version="${GITHUB_REF_NAME#v}"
-          mv "dist/MP3 Cutter $version.dmg" "dist/MP3-Cutter-$version-macOS.dmg"
+          mv "dist/MP3 Cutter $version.dmg" "dist/MP3-Cutter-$version-macOS.dmg" \
+            || { echo "::error title=disk image not found::$(ls dist 2>&1 | tr '\n' ' ')"; exit 1; }
           (cd dist && shasum -a 256 MP3-Cutter-*-macOS.dmg > SHA256SUMS.txt)
-          gh release create "$GITHUB_REF_NAME" dist/MP3-Cutter-*-macOS.dmg dist/SHA256SUMS.txt \
-            --title "MP3 Cutter $version" --notes-file RELEASE_NOTES.md
+          if ! output="$(gh release create "$GITHUB_REF_NAME" dist/MP3-Cutter-*-macOS.dmg dist/SHA256SUMS.txt \
+                 --title "MP3 Cutter $version" --notes-file RELEASE_NOTES.md 2>&1)"; then
+            echo "::error title=release publish failed::$(echo "$output" | tr '\n' ' ' | head -c 600)"
+            exit 1
+          fi
+          echo "$output"
