@@ -1,0 +1,23 @@
+# Every change is built and tested on a clean Mac.
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Show the toolchain
+        run: swift --version
+
+      - name: Test
+        run: swift test
+
+      - name: Build the app bundle
+        run: Scripts/build-app.sh

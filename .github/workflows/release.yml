@@ -1,0 +1,38 @@
+# A pushed tag "v…" builds the app on a clean Mac and publishes the disk image
+# as a GitHub release. RELEASE_NOTES.md describes the release the tag points at.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Build the app for Apple Silicon and Intel
+        run: |
+          ARCHS="arm64 x86_64" Scripts/build-app.sh
+          APP_NAME="MP3 Cutter" BUILD_DIR=build VERSION="${GITHUB_REF_NAME#v}" Scripts/make-dmg.sh
+
+      - name: Check the bundle
+        run: |
+          codesign --verify --deep --strict "build/MP3 Cutter.app"
+          archs="$(lipo -archs "build/MP3 Cutter.app/Contents/MacOS/MP3Cutter" | sort | tr '\n' ' ')"
+          echo "architectures: $archs"
+          test "$archs" = "arm64 x86_64 "
+
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          mv "dist/MP3 Cutter $version.dmg" "dist/MP3-Cutter-$version-macOS.dmg"
+          (cd dist && shasum -a 256 MP3-Cutter-*-macOS.dmg > SHA256SUMS.txt)
+          gh release create "$GITHUB_REF_NAME" dist/MP3-Cutter-*-macOS.dmg dist/SHA256SUMS.txt \
+            --title "MP3 Cutter $version" --notes-file RELEASE_NOTES.md

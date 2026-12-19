@@ -1,0 +1,37 @@
+# Publishes the project page from docs/ at https://xmmx.github.io/mp3-cutter/.
+# The site is served from the gh-pages branch, which this workflow rewrites from
+# scratch on every change; creating that branch turns Pages on by itself.
+name: Pages
+
+on:
+  push:
+    branches: [main]
+    paths: ["docs/**", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Publish docs/ as the gh-pages branch
+        run: |
+          site="$(mktemp -d)"
+          cp -R docs/. "$site/"
+          touch "$site/.nojekyll"
+          cd "$site"
+          git init -q -b gh-pages
+          git add .
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -q -m "Page from ${GITHUB_SHA}"
+          git push -q --force \
+              "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages

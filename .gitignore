@@ -1,0 +1,16 @@
+# Build outputs
+.build/
+build/
+dist/
+out/
+
+# Xcode
+.swiftpm/
+*.xcodeproj
+xcuserdata/
+DerivedData/
+
+# Session files of the coding assistant
+.zcode/
+
+.DS_Store
