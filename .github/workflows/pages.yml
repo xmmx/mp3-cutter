@@ -1,6 +1,6 @@
 # Publishes the project page from docs/ at https://xmmx.github.io/mp3-cutter/.
 # The site is served from the gh-pages branch, which this workflow rewrites from
-# scratch on every change; creating that branch turns Pages on by itself.
+# scratch on every change.
 name: Pages
 
 on:
@@ -22,16 +22,34 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Publish docs/ as the gh-pages branch
+      - name: Assemble the site
+        id: site
         run: |
           site="$(mktemp -d)"
           cp -R docs/. "$site/"
           touch "$site/.nojekyll"
-          cd "$site"
+          echo "dir=$site" >> "$GITHUB_OUTPUT"
+
+      - name: Commit it as gh-pages
+        working-directory: ${{ steps.site.outputs.dir }}
+        run: |
           git init -q -b gh-pages
           git add .
           git -c user.name="github-actions[bot]" \
               -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
               commit -q -m "Page from ${GITHUB_SHA}"
-          git push -q --force \
-              "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages
+          git log --oneline -1
+
+      # The token travels in a header rather than in the URL, so it cannot leak
+      # into an error message. A failure is repeated as an annotation, where it
+      # stays readable without signing in.
+      - name: Push
+        working-directory: ${{ steps.site.outputs.dir }}
+        run: |
+          auth="$(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 -w0)"
+          if ! git -c "http.extraheader=AUTHORIZATION: basic $auth" push --force \
+                 "https://github.com/${GITHUB_REPOSITORY}.git" gh-pages 2>"$RUNNER_TEMP/push.err"; then
+            message="$(tr -d '\r' < "$RUNNER_TEMP/push.err" | tr '\n' ' ' | head -c 600)"
+            echo "::error title=gh-pages push failed::$message"
+            exit 1
+          fi
